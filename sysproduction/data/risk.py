@@ -3,7 +3,7 @@ from copy import copy
 import numpy as np
 import pandas as pd
 
-from syscore.dateutils import ROOT_BDAYS_INYEAR, BUSINESS_DAYS_IN_YEAR
+from syscore.dateutils import ROOT_BDAYS_INYEAR, BUSINESS_DAYS_IN_YEAR, n_days_ago
 from syscore.objects import resolve_function
 from syscore.constants import arg_not_supplied
 from syscore.pandas.frequency import resample_prices_to_business_day_index
@@ -169,6 +169,19 @@ def get_current_ann_stdev_of_prices(data, instrument_code):
         return np.nan
 
     return current_stdev_ann_price_units
+
+
+def get_recent_average_ann_stdev_of_prices(data, instrument_code):
+    stdev_ann_price_units = get_ann_ts_stdev_of_prices(
+        data=data, instrument_code=instrument_code
+    )
+    if len(stdev_ann_price_units) == 0:
+        return np.nan
+
+    one_year_ago = n_days_ago(365)
+    recent_stdev_ann_price_units = stdev_ann_price_units[one_year_ago:]
+
+    return recent_stdev_ann_price_units.mean()
 
 
 def get_ann_ts_stdev_of_prices(data, instrument_code):

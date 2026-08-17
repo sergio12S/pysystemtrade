@@ -20,7 +20,7 @@ from sysproduction.reporting.data.trades import (
     get_recent_broker_orders,
     create_raw_slippage_df,
 )
-from sysproduction.data.risk import get_current_ann_stdev_of_prices
+from sysproduction.data.risk import get_recent_average_ann_stdev_of_prices
 
 
 def get_current_configured_spread_cost(data) -> pd.Series:
@@ -47,7 +47,7 @@ def get_SR_cost_calculation_for_instrument(
     block_price_multiplier = get_block_size(data, instrument_code)
     price = recent_average_price(data, instrument_code)
 
-    stdev_ann_price_units = get_current_ann_stdev_of_prices(
+    stdev_ann_price_units = get_recent_average_ann_stdev_of_prices(
         data=data, instrument_code=instrument_code
     )
 
